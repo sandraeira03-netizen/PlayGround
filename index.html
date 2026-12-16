@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#172822" />
+  <title>IEYAWORLD — A little life in Malaysia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <main id="game">
+    <canvas id="world" aria-label="IEYAWORLD 3D game world"></canvas>
+    <div class="shade"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="IEYAWORLD home"><span class="brand-mark">ie</span><span>IEYAWORLD<small>MY LITTLE MALAYSIAN LIFE</small></span></a>
+      <div class="day-pill"><span class="sun-icon">☀</span><span id="clock">MON · 08:15 AM</span><i></i><span id="weather">SUNNY</span></div>
+      <div class="wallet"><span class="wallet-icon">RM</span><div><small>WALLET</small><strong id="cash">RM 248</strong></div><button id="bankButton" title="Open bank">↗</button></div>
+    </header>
+    <section class="needs-card glass">
+      <div class="section-label">YOUR LITTLE LIFE <span id="moodLabel">FEELING GOOD</span></div>
+      <div class="need-row"><span class="need-icon hunger">◒</span><span class="need-name">Hunger</span><div class="meter"><i id="hungerBar"></i></div><b id="hungerNum">78</b></div>
+      <div class="need-row"><span class="need-icon energy">✦</span><span class="need-name">Energy</span><div class="meter"><i id="energyBar"></i></div><b id="energyNum">86</b></div>
+      <div class="need-row"><span class="need-icon home">⌂</span><span class="need-name">Home</span><div class="meter"><i id="homeBar"></i></div><b id="homeNum">92</b></div>
+      <div class="need-row"><span class="need-icon joy">♡</span><span class="need-name">Joy</span><div class="meter"><i id="joyBar"></i></div><b id="joyNum">72</b></div>
+    </section>
+    <section class="quest-card glass"><div class="quest-icon">✧</div><div><small>TODAY'S LITTLE PLAN</small><strong id="questTitle">Make breakfast for the family</strong><span id="questHint">Head to the kitchen and cook something yummy.</span></div><div class="quest-progress"><b id="questCount">0/3</b><div><i id="questBar"></i></div></div></section>
+    <section class="location"><span class="location-dot"></span><div><small>YOU ARE IN</small><strong id="locationName">TAMAN SERI IMPIAN</strong></div></section>
+    <nav class="quick-actions" aria-label="Life activities">
+      <button data-action="cook"><span>🍳</span><b>Cook</b></button>
+      <button data-action="care"><span>🫧</span><b>Self care</b></button>
+      <button data-action="homework"><span>🧹</span><b>Housework</b></button>
+      <button data-action="work"><span>🧺</span><b>Earn RM</b></button>
+      <button data-action="family"><span>♡</span><b>Family</b></button>
+      <button data-action="wardrobe"><span>✿</span><b>Style</b></button>
+    </nav>
+    <div class="controls-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>move</span><kbd>SHIFT</kbd><span>run</span><kbd>E</kbd><span>interact</span><span class="mouse-hint">drag to look</span></div>
+    <div id="prompt" class="prompt"><span class="prompt-key">E</span><span id="promptText">Explore your neighbourhood</span><span class="prompt-arrow">↗</span></div>
+    <button class="map-button" id="mapButton"><span>⌖</span> TOWN MAP</button>
+    <div id="toast" class="toast"></div>
+    <div id="modalRoot"></div>
+    <div class="loading" id="loading"><div class="loading-logo">ie</div><span>Waking up the neighbourhood...</span></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
